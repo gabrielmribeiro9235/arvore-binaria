@@ -228,3 +228,24 @@ void post_order(t_node *root) {
     post_order(root->right);
     printf("%c ", root->item);
 }
+
+static void print_recursive(t_node *node, int depth) {
+    if (node == NULL) {
+        return;
+    }
+
+    print_recursive(node->right, depth + 1);
+    for (int i = 0; i < depth; i++) {
+        printf("  ");
+    }
+    printf("%c\n", node->item);
+    print_recursive(node->left, depth + 1);
+}
+
+void print(t_binary_tree *tree) {
+    if (is_empty(tree)) {
+        return;
+    }
+
+    print_recursive(tree->root, 0);
+}

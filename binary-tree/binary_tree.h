@@ -17,5 +17,6 @@ int height(t_binary_tree*, char);
 void pre_order(t_node*);
 void in_order(t_node*);
 void post_order(t_node*);
+void print(t_binary_tree*);
 
 #endif
