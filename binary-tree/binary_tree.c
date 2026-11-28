@@ -83,6 +83,28 @@ static int valid_tree(char *string) {
     return is_valid && string_without_spaces[index] == '\0';
 }
 
+static t_node* build_tree(char *string, int *index) {
+    (*index)++;
+
+    if (string[*index] == ')') {
+        (*index)++;
+        return NULL;
+    }
+
+    t_node *node = create_node(string[*index]);
+    (*index) += 2;
+
+    node->left = build_tree(string, index);
+
+    (*index)++;
+
+    node->right = build_tree(string, index);
+
+    (*index)++;
+
+    return node;
+}
+
 t_binary_tree* create_tree(char *string) {
     if (!valid_tree(string)) {
         return NULL;
@@ -94,7 +116,8 @@ t_binary_tree* create_tree(char *string) {
         exit(1);
     }
 
-    tree->root = NULL;
+    int index = 0;
+    tree->root = build_tree(string, &index);
 
     return tree;    
 }
