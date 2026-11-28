@@ -70,7 +70,24 @@ static int valid_node(char *string, int *index) {
     return 1;
 }
 
+static int valid_tree(char *string) {
+    if (string == NULL) {
+        return 0;
+    }
+
+    char *string_without_spaces = remove_spaces(string);
+
+    int index = 0;
+    int is_valid = valid_node(string_without_spaces, &index);
+
+    return is_valid && string_without_spaces[index] == '\0';
+}
+
 t_binary_tree* create_tree(char *string) {
+    if (!valid_tree(string)) {
+        return NULL;
+    }
+
     t_binary_tree *tree = malloc(sizeof(t_binary_tree));
 
     if (tree == NULL) {
