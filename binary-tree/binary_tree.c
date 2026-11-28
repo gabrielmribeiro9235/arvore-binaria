@@ -171,7 +171,7 @@ static void print_recursive(t_node *node, int depth) {
 
     print_recursive(node->right, depth + 1);
     for (int i = 0; i < depth; i++) {
-        printf("  ");
+        printf("    ");
     }
     printf("%c\n", node->item);
     print_recursive(node->left, depth + 1);
