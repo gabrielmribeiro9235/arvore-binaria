@@ -1,6 +1,31 @@
 #include<stdio.h>
 #include<stdlib.h>
+#include<string.h>
 #include"binary_tree.h"
+
+static char* remove_spaces(char *string) {
+    if (string == NULL) {
+        return NULL;
+    }
+
+    int len = strlen(string);
+    char *new = malloc((len + 1) * sizeof(char));
+
+    if (new == NULL) {
+        return NULL;
+    }
+
+    int j = 0;
+    for (int i = 0; i < len; i++) {
+        if (string[i] != ' ') {
+            new[j++] = string[i];
+        }
+    }
+
+    new[j] = '\0';
+
+    return new;
+}
 
 t_binary_tree* create_tree(char *string) {
     t_binary_tree *tree = malloc(sizeof(t_binary_tree));
