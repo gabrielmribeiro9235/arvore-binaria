@@ -13,7 +13,7 @@ typedef struct {
 
 t_binary_tree* create_tree(char*);
 void destroy_tree(t_binary_tree*);
-int height(t_binary_tree*);
+int height(t_binary_tree*, char);
 void pre_order(t_node*);
 void in_order(t_node*);
 void post_order(t_node*);

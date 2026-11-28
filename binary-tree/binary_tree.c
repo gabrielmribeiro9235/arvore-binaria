@@ -161,22 +161,24 @@ static int is_empty(t_binary_tree *tree) {
     return tree == NULL || tree->root == NULL;
 }
 
-int height(t_binary_tree *tree) {
+static int max(int a, int b) {
+    return a > b ? a : b;
+}
+
+static int height_recursive(t_node *node) {
+    if (node == NULL) {
+        return 0;
+    }
+
+    return 1 + max(height_recursive(node->left), height_recursive(node->right));
+}
+
+int height(t_binary_tree *tree, char item) {
     if (is_empty(tree)) {
         return 0;
     }
 
-    t_binary_tree left, right;
-    left.root = tree->root->left;
-    right.root = tree->root->right;
-    int a = 1 + height(&left);
-    int b = 1 + height(&right);
-
-    if (a > b) {
-        return a;
-    }
-
-    return b;
+    return height_recursive(search(tree->root, item));
 }
 
 static t_node* search(t_node *root, char item) {
