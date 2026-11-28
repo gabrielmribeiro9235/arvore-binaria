@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
+#include<ctype.h>
 #include"binary_tree.h"
 
 static char* remove_spaces(char *string) {
@@ -25,6 +26,48 @@ static char* remove_spaces(char *string) {
     new[j] = '\0';
 
     return new;
+}
+
+static int valid_node(char *string, int *index) {
+    if (string[*index] != '(') {
+        return 0;
+    }
+    (*index)++;
+
+    if (string[*index] == ')') {
+        (*index)++;
+        return 1;
+    }
+
+    if (!isalpha(string[*index])) {
+        return 0;
+    }
+    (*index)++;
+
+    if (string[*index] != ',') {
+        return 0;
+    }
+    (*index)++;
+
+    if (!valid_node(string, index)) {
+        return 0;
+    }
+
+    if (string[*index] != ',') {
+        return 0;
+    }
+    (*index)++;
+
+    if (!valid_node(string, index)) {
+        return 0;
+    }
+
+    if (string[*index] != ')') {
+        return 0;
+    }
+    (*index)++;
+
+    return 1;
 }
 
 t_binary_tree* create_tree(char *string) {
