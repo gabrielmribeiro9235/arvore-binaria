@@ -11,7 +11,7 @@ typedef struct {
     t_node *root;
 } t_binary_tree;
 
-t_binary_tree* create_tree();
+t_binary_tree* create_tree(char*);
 t_node* create_node(char);
 void destroy_tree(t_binary_tree*);
 int is_empty(t_binary_tree*);

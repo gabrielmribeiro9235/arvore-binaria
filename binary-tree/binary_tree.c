@@ -2,7 +2,7 @@
 #include<stdlib.h>
 #include"binary_tree.h"
 
-t_binary_tree* create_tree() {
+t_binary_tree* create_tree(char *string) {
     t_binary_tree *tree = malloc(sizeof(t_binary_tree));
 
     if (tree == NULL) {
