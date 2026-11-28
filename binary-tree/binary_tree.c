@@ -83,6 +83,20 @@ static int valid_tree(char *string) {
     return is_valid && string_without_spaces[index] == '\0';
 }
 
+static t_node* create_node(char item) {
+    t_node *node = malloc(sizeof(t_node));
+
+    if (node == NULL) {
+        return NULL;
+    }
+
+    node->item = item;
+    node->left = NULL;
+    node->right = NULL;
+
+    return node;
+}
+
 static t_node* build_tree(char *string, int *index) {
     (*index)++;
 
@@ -105,37 +119,6 @@ static t_node* build_tree(char *string, int *index) {
     return node;
 }
 
-t_binary_tree* create_tree(char *string) {
-    if (!valid_tree(string)) {
-        return NULL;
-    }
-
-    t_binary_tree *tree = malloc(sizeof(t_binary_tree));
-
-    if (tree == NULL) {
-        exit(1);
-    }
-
-    int index = 0;
-    tree->root = build_tree(string, &index);
-
-    return tree;    
-}
-
-static t_node* create_node(char item) {
-    t_node *node = malloc(sizeof(t_node));
-
-    if (node == NULL) {
-        return NULL;
-    }
-
-    node->item = item;
-    node->left = NULL;
-    node->right = NULL;
-
-    return node;
-}
-
 static void destroy_branch(t_node *node) {
     if (node == NULL) {
         return;
@@ -147,38 +130,12 @@ static void destroy_branch(t_node *node) {
     free(node);
 }
 
-void destroy_tree(t_binary_tree *tree) {
-    if (tree == NULL) {
-        return;
-    }
-
-    destroy_branch(tree->root);
-
-    free(tree);
-}
-
 static int is_empty(t_binary_tree *tree) {
     return tree == NULL || tree->root == NULL;
 }
 
 static int max(int a, int b) {
     return a > b ? a : b;
-}
-
-static int height_recursive(t_node *node) {
-    if (node == NULL) {
-        return 0;
-    }
-
-    return 1 + max(height_recursive(node->left), height_recursive(node->right));
-}
-
-int height(t_binary_tree *tree, char item) {
-    if (is_empty(tree)) {
-        return 0;
-    }
-
-    return height_recursive(search(tree->root, item));
 }
 
 static t_node* search(t_node *root, char item) {
@@ -197,6 +154,62 @@ static t_node* search(t_node *root, char item) {
     }
 
     return search(root->right, item);
+}
+
+static int height_recursive(t_node *node) {
+    if (node == NULL) {
+        return 0;
+    }
+
+    return 1 + max(height_recursive(node->left), height_recursive(node->right));
+}
+
+static void print_recursive(t_node *node, int depth) {
+    if (node == NULL) {
+        return;
+    }
+
+    print_recursive(node->right, depth + 1);
+    for (int i = 0; i < depth; i++) {
+        printf("  ");
+    }
+    printf("%c\n", node->item);
+    print_recursive(node->left, depth + 1);
+}
+
+t_binary_tree* create_tree(char *string) {
+    if (!valid_tree(string)) {
+        return NULL;
+    }
+
+    t_binary_tree *tree = malloc(sizeof(t_binary_tree));
+
+    if (tree == NULL) {
+        exit(1);
+    }
+
+    int index = 0;
+    tree->root = build_tree(string, &index);
+
+    return tree;
+}
+
+void destroy_tree(t_binary_tree *tree) {
+    if (tree == NULL) {
+        return;
+    }
+
+    destroy_branch(tree->root);
+
+    free(tree);
+}
+
+int height(t_binary_tree *tree, char item) {
+    if (is_empty(tree)) {
+        return 0;
+    }
+
+    return height_recursive(search(tree->root, item));
 }
 
 void pre_order(t_node *root) {
@@ -227,19 +240,6 @@ void post_order(t_node *root) {
     post_order(root->left);
     post_order(root->right);
     printf("%c ", root->item);
-}
-
-static void print_recursive(t_node *node, int depth) {
-    if (node == NULL) {
-        return;
-    }
-
-    print_recursive(node->right, depth + 1);
-    for (int i = 0; i < depth; i++) {
-        printf("  ");
-    }
-    printf("%c\n", node->item);
-    print_recursive(node->left, depth + 1);
 }
 
 void print(t_binary_tree *tree) {
