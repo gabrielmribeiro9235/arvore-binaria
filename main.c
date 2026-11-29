@@ -3,6 +3,16 @@
 #include"binary-tree/binary_tree.h"
 
 int main() {
+    printf("------------------------------------------\n");
+    printf("Commands:\n");
+    printf("create <tree>  - Create a binary tree\n");
+    printf("pre            - Pre-order traversal\n");
+    printf("in             - In-order traversal\n");
+    printf("post           - Post-order traversal\n");
+    printf("height <node>  - Get node height\n");
+    printf("print          - Print the tree\n");
+    printf("exit           - Exit the program\n");
+    printf("------------------------------------------\n");
     t_binary_tree *tree = NULL;
 
     char line[100];
